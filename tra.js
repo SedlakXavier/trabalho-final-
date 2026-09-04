@@ -90,3 +90,19 @@ app.delete("/cliente/:id", async (req, res) => {
 app.listen(port, () => {
     console.log(`Servidor rodando em http://localhost:${port}`);
 });
+
+
+app.post("/login", async (req,res) => {
+ try{
+    const user = req.body
+    const resultado = await db.pool.query(
+"SELECT EMAIL, SENHA FROM CLIENTE WHERE EMAIL = EMAIL= ?",[user,email]
+)
+const dados_db = resultado [0][0]
+if(!dados_db) {
+    return res.status(401).json({msg: "Email não cadastro!"})
+}
+    }catch(error){
+        res.status(500).json({erro: error.message})
+    }
+})
